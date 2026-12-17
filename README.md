@@ -124,8 +124,8 @@ Copio is designed with a lightweight, zero-framework-overhead philosophy for max
 
 ```bash
 # Clone the repository
-git clone https://github.com/edwilliams/copio.git
-cd copio
+git clone https://github.com/copio-dev/cards.git
+cd cards
 
 # Install build dependencies
 npm install
