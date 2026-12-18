@@ -1,6 +1,5 @@
 node_modules
 .DS_Store
 dist/
+vendor/copio-sdk
 coverage/
-.netlify
-docs/strategy/

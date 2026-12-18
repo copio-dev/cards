@@ -53,7 +53,7 @@
               <span>The Private Loyalty &amp; Pocket Wallet</span>
               <span>•</span>
               <span class="status-indicator">
-                <span class="status-dot"></span> 100% Offline · v9
+                <span class="status-dot"></span> 100% Offline · v10
               </span>
             </div>
           </div>
@@ -270,7 +270,11 @@
     </div>
 
     <!-- Scripts: Embed <copio-scanner> & Launch Copio Cards App -->
-    <script type="module" src="vendor/copio.0.1.2.js"></script>
+    <script type="module">
+      import { setAssetBase } from './vendor/copio-sdk/cdn.js';
+
+      setAssetBase(new URL('./vendor/copio-sdk/', window.location.href).href);
+    </script>
     <script type="module" src="js/copio-cards-app.js"></script>
 
     <!-- Offline Service Worker (Cache-Only + Passive Update) -->

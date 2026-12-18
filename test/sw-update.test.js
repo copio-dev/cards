@@ -62,7 +62,7 @@ function createMockSWEnvironment({ controller = null, waiting = null } = {}) {
   };
 
   const locationObj = {
-    hostname: 'copio-cards.netlify.app',
+    hostname: 'cards.copio.dev',
     reload() {
       reloadCount += 1;
     },

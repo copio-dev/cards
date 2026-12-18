@@ -7,6 +7,8 @@
 
   <p><i>Capture, crop, flip, and display your supermarket loyalty cards and pocket documents — 100% in your browser with zero cloud dependencies.</i></p>
 
+  <p><strong>Live App:</strong> <a href="https://cards.copio.dev">https://cards.copio.dev</a></p>
+
   <div>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-brightgreen?style=for-the-badge&logo=shield" alt="100% Local Privacy" />
     <img src="https://img.shields.io/badge/Offline-First-blue?style=for-the-badge&logo=pwa" alt="Offline First" />
@@ -106,6 +108,7 @@ Copio is designed with a lightweight, zero-framework-overhead philosophy for max
 ## 🚀 Quick Start
 
 ### 📖 User Guide
+Try it live at **[https://cards.copio.dev](https://cards.copio.dev)** (hosted on Cloudflare Pages):
 1. **Create a Document**: Click the **+** button and enter a title for your document.
 2. **Add Content**: Tap the upload button to capture photos, upload image files, import PDFs, or create Markdown notes.
 3. **Enhance & Reorder**: Tap any page thumbnail to crop, rotate, apply black & white threshold filters, or edit text. Drag thumbnails to reorder pages.
@@ -202,4 +205,4 @@ Contributions, feature suggestions, and bug reports are warmly welcomed! Feel fr
 
 ## 📄 License
 
-Copio is open-source software released under the [MIT License](LICENSE).
+Copio Cards is open-source software licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).

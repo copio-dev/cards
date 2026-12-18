@@ -1,5 +1,7 @@
 import { expect } from '@esm-bundle/chai';
-import '../vendor/copio.0.1.2.js';
+import { setAssetBase } from '../vendor/copio-sdk/cdn.js';
+
+setAssetBase(new URL('../vendor/copio-sdk/', import.meta.url).href);
 import {
   CARD_GRADIENTS,
   WalletStorage,
@@ -174,15 +176,16 @@ describe('Copio Cards — Simple Offline Loyalty Wallet with <copio-scanner> (CP
       await scanner.addFiles([file]);
 
       expect(scanner.stage).to.equal('workbench');
-      expect(app.scannedCardPhoto).to.include('data:image/png;base64');
+      expect(app.scannedCardPhoto).to.match(/^(blob:|data:image\/)/);
       expect(container.querySelector('#preview-badge-status').textContent).to.equal('Barcode Scanned ✓');
 
-      // Save the card to the wallet
+      // Save the card to the wallet (persists blob: URLs as durable data: URLs)
       const saved = await app.saveNewCard();
       expect(saved).to.exist;
       expect(saved.store).to.equal('Neighborhood Coffee');
       expect(saved.color).to.equal('#e05a00');
       expect(saved.colorEnd).to.equal('#4e1e66');
+      expect(saved.barcodeImage).to.include('data:image/png;base64');
       expect(saved.barcodeImage).to.equal(app.scannedCardPhoto);
 
       const cardWrapper = container.querySelector('.card-3d-wrapper');
