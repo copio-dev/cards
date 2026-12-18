@@ -1,4 +1,4 @@
-const CACHE_NAME = 'copio-cards-cache-v9'; // bump this on every deploy
+const CACHE_NAME = 'copio-cards-cache-v10'; // bump this on every deploy
 
 // --------------------------------------------------------
 // install: fetch files-to-cache.json & precache all listed files.
@@ -67,11 +67,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
-    return;
-  }
-
-  // Bypass Netlify internal scripts and telemetry (e.g. /.netlify/scripts/cdp)
-  if (url.pathname.startsWith('/.netlify/')) {
     return;
   }
 

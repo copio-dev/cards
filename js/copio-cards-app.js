@@ -825,6 +825,18 @@ export class CopioCardsApp {
     }
   }
 
+  async #toPersistentDataUrl(src) {
+    if (!src || !src.startsWith('blob:')) return src;
+    const res = await fetch(src);
+    const blob = await res.blob();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : src);
+      reader.onerror = () => reject(reader.error || new Error('Failed to read blob URL'));
+      reader.readAsDataURL(blob);
+    });
+  }
+
   async saveNewCard() {
     // Ensure any active page inside <copio-scanner> is captured even if the user clicked Save directly
     if (!this.scannedCardPhoto && this.scannerElement && typeof this.scannerElement.getPages === 'function') {
@@ -849,6 +861,9 @@ export class CopioCardsApp {
       return null;
     }
 
+    const barcodeImage = await this.#toPersistentDataUrl(this.scannedCardPhoto);
+    this.scannedCardPhoto = barcodeImage;
+
     const newCard = {
       id: `card-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       store: storeName,
@@ -857,7 +872,7 @@ export class CopioCardsApp {
       color: this.selectedColor || '#00539f',
       colorEnd: this.selectedColorEnd || '#002f6c',
       holder: storeName.toUpperCase(),
-      barcodeImage: this.scannedCardPhoto,
+      barcodeImage,
       isFlipped: false,
       createdAt: Date.now(),
     };
