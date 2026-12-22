@@ -1,4 +1,4 @@
-const CACHE_NAME = 'copio-cards-cache-v10'; // bump this on every deploy
+const CACHE_NAME = 'copio-cards-cache-v11'; // bump this on every deploy
 
 // --------------------------------------------------------
 // install: fetch files-to-cache.json & precache all listed files.

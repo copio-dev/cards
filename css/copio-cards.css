@@ -2,32 +2,64 @@
    COPIO CARDS — DESIGN SYSTEM & CHECKOUT ERGONOMICS
    ========================================================================== */
 
+@font-face {
+  font-family: 'Mont';
+  src: url('../fonts/mont/regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mont';
+  src: url('../fonts/mont/semibold.woff2') format('woff2');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'mont-regular';
+  src: url('../fonts/mont/regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'mont-semibold';
+  src: url('../fonts/mont/semibold.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Mont', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 
-  /* Dark Obsidian Canvas */
-  --color-canvas: #090c13;
-  --color-surface: #111723;
-  --color-surface-elevated: #1a2233;
-  --color-surface-hover: #222d42;
-  --color-surface-active: #29364f;
-  --color-border: rgba(148, 163, 184, 0.16);
-  --color-border-strong: rgba(148, 163, 184, 0.32);
+  /* Storied Colors — Prussian Blue (#003153) & Verdigris (#43B3AE) Dark Canvas */
+  --color-brand: #003153;
+  --color-canvas: #07141f;
+  --color-surface: #0d2133;
+  --color-surface-elevated: #142e46;
+  --color-surface-hover: #1b3b58;
+  --color-surface-active: #23496b;
+  --color-border: rgba(148, 184, 212, 0.18);
+  --color-border-strong: rgba(148, 184, 212, 0.34);
 
   /* Typography */
-  --color-text: #f8fafc;
-  --color-text-muted: #94a3b8;
-  --color-text-faint: #64748b;
-  --color-text-inverse: #090c13;
+  --color-text: #f4f7fa;
+  --color-text-muted: #97b0c4;
+  --color-text-faint: #6c879d;
+  --color-text-inverse: #07141f;
 
-  /* Warm Amber & Checkout Accents */
-  --color-primary: #f59e0b;
-  --color-primary-hover: #fbbf24;
-  --color-primary-contrast: #090c13;
-  --color-success: #10b981;
-  --color-info: #38bdf8;
-  --color-danger: #ef4444;
+  /* Verdigris & Archival Accents */
+  --color-primary: #43b3ae;
+  --color-primary-hover: #58c5c0;
+  --color-primary-contrast: #061a19;
+  --color-primary-soft: rgba(67, 179, 174, 0.14);
+  --color-primary-ring: rgba(67, 179, 174, 0.24);
+  --color-primary-shadow: rgba(67, 179, 174, 0.28);
+  --color-success: #43b3ae;
+  --color-info: #5d8aa8;
+  --color-danger: #e05a5a;
 
   /* Geometry & Ergonomics */
   --radius-sm: 8px;
@@ -37,29 +69,37 @@
   --radius-pill: 9999px;
 
   --touch-target-min: 44px;
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 4px 12px rgba(2, 10, 18, 0.35);
+  --shadow-md: 0 10px 30px rgba(2, 10, 18, 0.5);
+  --shadow-lg: 0 20px 50px rgba(2, 10, 18, 0.72);
 
   --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --transition-flip: 500ms cubic-bezier(0.34, 1.25, 0.64, 1);
 }
 
 [data-theme="light"] {
-  --color-canvas: #f1f5f9;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #f8fafc;
-  --color-surface-hover: #f1f5f9;
-  --color-surface-active: #e2e8f0;
-  --color-border: rgba(15, 23, 42, 0.12);
-  --color-border-strong: rgba(15, 23, 42, 0.24);
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-text-faint: #94a3b8;
-  --color-text-inverse: #f8fafc;
-  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.14);
-  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+  /* Storied Colors — Alabaster (#EFE7DA), Payne's Grey (#536878) & Prussian Blue (#003153) */
+  --color-canvas: #efe7da;
+  --color-surface: #faf7f2;
+  --color-surface-elevated: #f2ece2;
+  --color-surface-hover: #e8e0d2;
+  --color-surface-active: #ded4c3;
+  --color-border: rgba(0, 49, 83, 0.14);
+  --color-border-strong: rgba(0, 49, 83, 0.28);
+  --color-text: #0c2236;
+  --color-text-muted: #536878;
+  --color-text-faint: #7c90a0;
+  --color-text-inverse: #faf7f2;
+  --color-primary: #003153;
+  --color-primary-hover: #0a446e;
+  --color-primary-contrast: #faf7f2;
+  --color-primary-soft: rgba(0, 49, 83, 0.09);
+  --color-primary-ring: rgba(0, 49, 83, 0.18);
+  --color-primary-shadow: rgba(0, 49, 83, 0.22);
+  --color-success: #247a76;
+  --shadow-sm: 0 4px 12px rgba(0, 49, 83, 0.08);
+  --shadow-md: 0 10px 30px rgba(0, 49, 83, 0.14);
+  --shadow-lg: 0 20px 50px rgba(0, 49, 83, 0.18);
 }
 
 *, *::before, *::after {
@@ -113,26 +153,40 @@ body {
   color: inherit;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 .brand-icon,
 .brand-icon-plate {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
-  color: #090c13;
+  box-shadow: 0 4px 12px rgba(0, 49, 83, 0.3);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand-icon img,
+.brand-icon-plate img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand-text h1,
 .brand-name {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-text);
+  line-height: 1.2;
 }
 
 .brand-sub,
@@ -188,7 +242,7 @@ body {
 .btn-add-card {
   background-color: var(--color-primary);
   color: var(--color-primary-contrast);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 4px 12px var(--color-primary-shadow);
 }
 
 .btn-action-primary:hover,
@@ -211,13 +265,13 @@ body {
 }
 
 .btn-action-update {
-  background-color: rgba(16, 185, 129, 0.14);
+  background-color: var(--color-primary-soft);
   color: var(--color-success);
-  border-color: rgba(16, 185, 129, 0.4);
+  border-color: var(--color-success);
 }
 
 .btn-action-update:hover {
-  background-color: rgba(16, 185, 129, 0.24);
+  background-color: var(--color-primary-ring);
   border-color: var(--color-success);
   transform: translateY(-1px);
 }
@@ -286,7 +340,7 @@ body {
 .search-input:focus,
 .card-search-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
 }
 
 .search-input::placeholder,
@@ -357,7 +411,7 @@ body {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-primary-contrast);
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 2px 8px var(--color-primary-shadow);
 }
 
 .pill-count,
@@ -387,9 +441,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(245, 158, 11, 0.12);
+  background: var(--color-primary-soft);
   color: var(--color-primary);
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 600;
@@ -436,7 +490,7 @@ body {
   height: 100vh;
   height: 100dvh;
   z-index: 95;
-  background: rgba(2, 6, 12, 0.88);
+  background: rgba(4, 15, 25, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
@@ -965,7 +1019,7 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(4, 7, 12, 0.92);
+  background-color: rgba(4, 15, 25, 0.9);
   backdrop-filter: blur(14px);
   z-index: 100;
   display: flex;
@@ -1128,7 +1182,7 @@ body {
   width: 100%;
   height: 360px;
   min-height: 340px;
-  background-color: #0b0f17;
+  background-color: #07141f;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--color-border-strong);
@@ -1235,7 +1289,7 @@ body {
 .btn-modal-save {
   background-color: var(--color-primary);
   color: var(--color-primary-contrast);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 4px 12px var(--color-primary-shadow);
 }
 
 .btn-modal-save:hover {

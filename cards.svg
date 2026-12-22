@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86.25 86.25">
+  <title>Copio Cards</title>
+  <rect data-id="background" fill="#003153" width="86.25" height="86.25" rx="20.3" ry="20.3"/>
+  <g data-id="cards" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(43.125 43.125) scale(1.24) translate(-43.125 -39.65)">
+    <path d="M29.62 28.5 v-2.2 a3.5 3.5 0 0 1 3.5-3.5 h20 a3.5 3.5 0 0 1 3.5 3.5 v2.2"/>
+    <path d="M26.62 34 v-2 a3.5 3.5 0 0 1 3.5-3.5 h26 a3.5 3.5 0 0 1 3.5 3.5 v2"/>
+    <path d="M23.62 37.5 a3.5 3.5 0 0 1 3.5-3.5 h9.5 a2 2 0 0 1 1.8 1.1 a5.2 5.2 0 0 0 9.4 0 a2 2 0 0 1 1.8-1.1 h9.5 a3.5 3.5 0 0 1 3.5 3.5 v14.5 a4.5 4.5 0 0 1-4.5 4.5 h-30 a4.5 4.5 0 0 1-4.5-4.5 z"/>
+    <line x1="30.5" y1="49.5" x2="38.5" y2="49.5"/>
+    <circle cx="54" cy="49.5" r="1.5" fill="#FFF" stroke="none"/>
+  </g>
+</svg>

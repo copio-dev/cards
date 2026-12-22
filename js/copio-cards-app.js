@@ -265,11 +265,19 @@ export class CopioCardsApp {
     this.scannerHost = document.getElementById('modal-scanner-host');
   }
 
+  #syncThemeColorMeta(theme) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'light' ? '#efe7da' : '#003153');
+    }
+  }
+
   #restoreTheme() {
     try {
       const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('copio_cards_theme') : null;
       const theme = saved === 'light' ? 'light' : 'dark';
       document.body.setAttribute('data-theme', theme);
+      this.#syncThemeColorMeta(theme);
       const themeIcon = document.getElementById('theme-icon');
       if (themeIcon) themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
     } catch {}
@@ -279,6 +287,7 @@ export class CopioCardsApp {
     const cur = document.body.getAttribute('data-theme') || 'dark';
     const next = cur === 'dark' ? 'light' : 'dark';
     document.body.setAttribute('data-theme', next);
+    this.#syncThemeColorMeta(next);
     const themeIcon = document.getElementById('theme-icon');
     if (themeIcon) themeIcon.textContent = next === 'dark' ? '🌙' : '☀️';
     try {
@@ -388,7 +397,7 @@ export class CopioCardsApp {
     if (this.cards.length === 0) {
       this.cardsGrid.innerHTML = `
         <div class="empty-wallet-card">
-          <div style="font-size: 42px; line-height: 1;">📇</div>
+          <img src="cards.svg" alt="" width="64" height="64" style="border-radius: 14px; box-shadow: var(--shadow-sm);" />
           <h3 style="font-size: 18px; font-weight: 700;">Your Pocket Wallet is Empty</h3>
           <p style="font-size: 14px; color: var(--color-text-muted); max-width: 420px;">
             Add a loyalty card by entering the card name, choosing a colour gradient background, and taking a photo or uploading a screenshot of the barcode or QR code.
