@@ -24,6 +24,7 @@ const ROOT_FILES = [
   'icon-192.png',
   'icon-512.png',
   'copio.svg',
+  'cards.svg',
   'sw.js',
   'files-to-cache.json',
   '_headers',
@@ -33,6 +34,7 @@ const STATIC_DIRS = [
   '.well-known',
   'assets',
   'css',
+  'fonts',
   'js',
   'vendor',
 ];
