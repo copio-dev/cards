@@ -17,6 +17,7 @@
   "js/copio-cards-app.js",
   "js/sw-update.js",
   "vendor/copio-sdk/cdn.js",
+  "vendor/copio-sdk/js/lib/copio-filter-worker.js",
   "vendor/copio-sdk/js/lib/scanic-detector.js",
   "vendor/copio-sdk/js/lib/scanic-mlDetector.js",
   "vendor/copio-sdk/js/lib/scanic-ort.wasm.min.js"
